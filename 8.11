@@ -7,13 +7,13 @@ int main() {
     long long S = 0;
 
     for (int k = 1; k <= 10; k++) {
-        long long sum_i = 0;
+        long long sum_k = 0;
 
         for (int i = 1; i <= 15; i++) {
-            sum_i += (k - i) * (k - i);
+            sum_k += (k - i) * (k - i);
         }
 
-        S += (k * k * k) * sum_i;
+        S += (k * k * k) * sum_k;
     }
 
     println("S = {}", S);
