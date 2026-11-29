@@ -9,9 +9,9 @@ int main() {
     cin >> n;
 
     double S = 0.0;
-    double term = 1.0;
 
     for (int k = 1; k <= n; k++) {
+        double term = 1.0;
         int limit = k * k;
         
         for (int j = 2; j <= limit; j++) {
