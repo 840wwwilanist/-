@@ -21,3 +21,40 @@ int main() {
 
     return 0;
 }
+
+
+
+
+
+
+
+
+
+
+
+#include <iostream>
+#include <print>
+
+using namespace std;
+
+int main() {
+    int limit_k, limit_i;
+    long long S = 0;
+    println("Введите границы k и i через пробел:");
+    cin >> limit_k >> limit_i; 
+
+    for (int k = 1; k <= limit_k; k++) {
+        long long sum = 0;
+        long long cube = k * k * k;
+
+        for (int i = 1; i <= limit_i; i++) {
+            sum += (k - i) * (k - i);
+        }
+
+        S += cube * sum;
+    }
+
+    println("S = {}", S);
+
+    return 0;
+}
