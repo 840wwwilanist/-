@@ -1,0 +1,24 @@
+#include <iostream>
+#include <print>
+#include <cmath>
+
+using namespace std;
+
+int main() {
+    double x;
+    print("Введите x: ");
+    cin >> x;
+
+    double S = 0.0;
+    double term = -x;
+    double eps = 1e-6;
+
+    for (int k = 1; fabs(term) >= eps; k++) {
+        S += term;
+        term *= -x * k / (k + 1.0);
+    }
+
+    println("{:.6f}", S);
+
+    return 0;
+}
