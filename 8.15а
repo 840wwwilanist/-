@@ -1,0 +1,22 @@
+#include <iostream>
+#include <print>
+#include <cmath>
+
+using namespace std;
+
+int main() {
+    double x, eps;
+    print("Введите x и epsilon через пробел: ");
+    cin >> x >> eps;
+
+    double S = 0.0;
+    double term = x;
+
+    for (int k = 1; fabs(term) >= eps; k++) {
+        S += term;
+        term *= -x * x * (2.0 * k - 1) / (k * (2.0 * k + 1));
+    }
+
+    println("Сумма = {:.5f}", S);
+    return 0;
+}
