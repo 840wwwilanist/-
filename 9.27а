@@ -1,0 +1,30 @@
+#include <iostream>
+#include <print>
+
+using namespace std;
+
+int main() {
+    int A[100];
+    int n = 0;
+    int x;
+
+    print("Введите элементы: ");
+    while (cin >> x && x >= 0) {
+        A[n] = x;
+        n++;
+    }
+
+    long long max_sq = (long long)A[0] * A[0];
+
+    for (int i = 1; i < n; i++) {
+        long long sq = (long long)A[i] * A[i];
+        if (sq > max_sq) {
+            max_sq = sq;
+        }
+    }
+
+    println();
+    println("Ожидаемый результат: {}.", max_sq);
+
+    return 0;
+}
