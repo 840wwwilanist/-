@@ -62,3 +62,33 @@ int main() {
     println("Сумма = {:.3f}", S);
     return 0;
 }
+
+
+
+
+
+#include <iostream>
+#include <print>
+#include <cmath>
+
+using namespace std;
+
+int main() {
+    double x, eps;
+    print("Введите x и epsilon через пробел: ");
+    cin >> x >> eps;
+
+    double S = 0.0;
+
+    int k = 0;
+    double term = x * (1.0 * (2 * k + 1)) / (1.0 * (2 * k + 1));
+
+    while (fabs(term) >= eps) {
+        S += term;
+        k++;
+        term *= -x * x * (2.0 * k - 1) / (k * (2.0 * k + 1));
+    }
+
+    println("Сумма = {:.3f}", S);
+    return 0;
+}
