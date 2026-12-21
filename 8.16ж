@@ -22,3 +22,47 @@ int main() {
 
     return 0;
 }
+
+
+
+
+
+#include <iostream>
+#include <print>
+#include <cmath>
+
+using namespace std;
+
+int main() {
+    double x{};
+    println("Введите число x");
+    cin >> x;
+
+    double e = 1e-6;
+
+    if (x == 0) {
+        println("Нужно x != 0");
+        return 1;
+    }
+
+    long double sum = 0;
+    long double power = x;
+    int sign = -1;
+    int k = 1;
+
+    while (true) {
+        long double term = sign * power / k;
+
+        if (abs(term) < e) {
+            break;
+        }
+
+        sum += term;
+        sign = -sign;
+        power *= x;
+        k++;
+    }
+
+    println("Сумма = {:.6f}", sum);
+    return 0;
+}
