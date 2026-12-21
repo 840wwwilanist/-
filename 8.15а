@@ -92,3 +92,45 @@ int main() {
     println("Сумма = {:.3f}", S);
     return 0;
 }
+
+
+#include <iostream>
+#include <print>
+#include <cmath>
+
+using namespace std;
+
+int main() {
+    double e{}, x{};
+    println("Введите точность e и число x");
+    cin >> e >> x;
+
+    if (!(e > 0) || e >= 1 || x == 0) {
+        println("Нужно e > 0 и x != 0");
+        return 1;
+    }
+
+    long double sum = 0;
+    long double fact = 1;
+    int sign = 1;
+    int k = 0;
+
+    while (true) {
+        int degree = 2 * k + 1;
+        long double numerator = sign * pow(x, degree);
+        long double denominator = fact * degree;
+        long double term = numerator / denominator;
+
+        if (abs(term) < e) {
+            break;
+        }
+
+        sum += term;
+        sign = -sign;
+        fact *= k;
+        k++;
+    }
+
+    println("Сумма = {:.12g}", sum);
+    return 0;
+}
