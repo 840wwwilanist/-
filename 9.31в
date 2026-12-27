@@ -1,43 +1,45 @@
 #include <iostream>
 #include <print>
+#include <vector>
 
 using namespace std;
 
 int main() {
-    int n;
-    print("Введите n: ");
+    int n{};
+
+    println("Введите n:");
     cin >> n;
+    if (n < 1)
+        return 1;
 
-    double A[100];
-    print("Введите элементы: ");
-    for (int i = 0; i < n; i++) {
-        cin >> A[i];
+    vector<double> a(n);
+
+    println("Введите {} чисел:", n);
+
+    for (int i = 1; i <= n; i++) {
+        cin >> a[i];
     }
 
-    double B[200];
-    int size = 0;
+    int k = 1;
 
-    for (int i = 0; i < n; i++) {
-        B[size] = A[i];
-        size++;
+    for (int i = n; i >= 2; i--) {
+        double x = i * (a[i - 1] + k);
+        a.push_back(x);
+        k++;
     }
 
-    for (int k = 1; k < n; k++) {
-        double multiplier = n - k + 1;
-        double bracket = A[n - 1 - k] + k;
-        
-        B[size] = multiplier * bracket;
-        size++;
-    }
+    bool grow = true;
 
-    for (int i = 1; i < size; i++) {
-        if (B[i] <= B[i - 1]) {
-            println("последовательность не возрастающая");
-            return 0;
+    for (size_t i = 1; i < a.size(); i++) {
+        if (a[i] <= a[i - 1]) {
+            grow = false;
+            break;
         }
     }
 
-    println("последовательность возрастающая");
-
-    return 0;
+    if (grow) {
+        println("Последовательность возрастающая");
+    } else {
+        println("Последовательность не является возрастающей");
+    }
 }
