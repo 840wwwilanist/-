@@ -27,3 +27,35 @@ int main() {
 
     return 0;
 }
+
+
+
+
+
+
+
+#include <iostream>
+#include <print>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n{};
+    println("Введите n");
+    if (!(cin >> n) || n < 1) return 1;
+
+    vector<int> a(n);
+    println("Введите {} натуральных чисел", n);
+    for (int i = 0; i < n; i++) {
+        if (!(cin >> a[i]) || a[i] < 1)
+            return 1;
+    }
+
+    int count = 0;
+
+    for (int i = 1; i < n; i += 2) {
+        if (a[i] % 2 != 0)
+            count++;
+    }
+    println("Количество = {}", count);
+}
