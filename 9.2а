@@ -32,3 +32,41 @@ int main() {
 
     return 0;
 }
+
+
+
+
+
+
+
+
+#include <iostream>
+#include <print>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n{};
+    print("Введите n:");
+    if (!(cin >> n) || n < 1)
+        return 1;
+
+    vector<double> a(n), b(n);
+    println("Введите {} чисел", n);
+    for (int i = 0; i < n; i++) {
+        if (!(cin >> a[i]))
+            return 1;
+    }
+
+    double sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += a[i];
+        b[i] = sum;
+    }
+
+    print("B = ");
+    for (double value : b) {
+        print("{:.1f} ", value);
+    }
+    println();
+}
